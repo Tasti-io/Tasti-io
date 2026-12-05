@@ -1,20 +1,40 @@
-### Tasti.io · Yuriy Romanyuk
+### Yuriy Romanyuk · Tasti
 
-I ran a full-service restaurant in Vancouver for three years, then started building the software I wished it had. Tasti.io builds AI agents for restaurant groups: one platform runs a paying client's brand and online presence end to end, and a set of back-office demos shows where it goes next.
+I ran a full-service restaurant in Vancouver for three years. Now I build the back office I wished it had:
+an AI agent that does the schedule, the supplier bills, menu costs and tips, and checks its own work.
 
-**Live demos** (on an invented four-site group, [Harbour & Co](https://github.com/Tasti-io/harbour-data))
+**Now:** [Tasti Desk](https://desk.tasti.io), as a solo founder (product, code, sales). In production since
+October 2026 on Square and Clover, with an iPhone app on the App Store, in English and French.
+
+Since April 2026: **~530 commits and 210+ merged pull requests**, almost all in private repositories.
+The calendar below shows them only as anonymous counts, so here is what they turned into.
+
+**Shipped lately** (Tasti Desk, private)
+
+- **Tip pooling for any house rule.** The agent interviews the owner, previews the split, then locks it and exports payroll CSV. *Dec 4*
+- **Desk in French** for Quebec: app, staff SMS and the agent's replies. *Dec 4*
+- **Documents.** Bill originals kept, phone photos turned into PDFs, a month ZIP for the accountant. *Dec 3*
+- **AI cost per business** with alerts, after cutting the agent's cost without losing quality (regression suite first). *Dec 3*
+- **The agent writes to the POS.** New items and costs created in Clover and Square straight from a supplier bill, always behind a Confirm. *Dec 2*
+- **Prompt-injection test suite** and hard guards on anything the agent sends to staff or suppliers. *Dec 1*
+- **Sick-call cover by SMS.** Someone calls in sick, available staff get a text, the first "yes" takes the shift.
+
+**Open source**
 
 | | |
 |---|---|
-| [invoices.tasti.io](https://invoices.tasti.io) | A supplier invoice in, a price per kg beside each line. The model transcribes, code does every sum, unreadable lines are set aside. [Source](https://github.com/Tasti-io/demo-invoice-reader) |
-| [delivery.tasti.io](https://delivery.tasti.io) | POS tickets vs DoorDash, Uber Eats and Skip payouts vs bank deposits |
-| [prices.tasti.io](https://prices.tasti.io) | One price change across the till, three apps and the website, re-read independently, with rollback |
-| [tips.tasti.io](https://tips.tasti.io) | A week of tips pooled across four rooms under BC employment standards, split to the cent, signed off |
-| [avo.tasti.io](https://avo.tasti.io) | One sentence from the owner, three channel drafts, approve, then the agent checks the live page |
-| [morning-sheet.tasti.io](https://morning-sheet.tasti.io) | Four sites on one page: POS on top, supplier invoices below |
+| [ask-your-ai](https://github.com/Tasti-io/ask-your-ai) | *New.* "Not sure it fits? Ask your AI." ChatGPT and Claude buttons with an honest fit-check question, installable by your coding assistant or as a Claude Code plugin |
+| [demo-invoice-reader](https://github.com/Tasti-io/demo-invoice-reader) | A supplier invoice in, a price per kg beside each line. The model transcribes, code does every sum · [live](https://invoices.tasti.io) |
+| [demo-tips](https://github.com/Tasti-io/demo-tips) | A week of tips pooled across four rooms under BC rules, split to the cent, signed off · [live](https://tips.tasti.io) |
+| [demo-price-sync](https://github.com/Tasti-io/demo-price-sync) | One price change across the till, three delivery apps and the website, re-read after it lands · [live](https://prices.tasti.io) |
+| [demo-delivery-recon](https://github.com/Tasti-io/demo-delivery-recon) | DoorDash, Uber Eats and Skip payouts checked against the POS and the bank · [live](https://delivery.tasti.io) |
+| [harbour-data](https://github.com/Tasti-io/harbour-data) | Harbour & Co, the invented four-site group every demo runs on |
 
-All of them at **[demo.tasti.io](https://demo.tasti.io)**.
+All demos: **[demo.tasti.io](https://demo.tasti.io)**
 
-**How I build:** agents reason and draft; ordinary code does the arithmetic and the checks. Next.js, TypeScript, Python, Supabase (Postgres + RLS), Cloudflare Workers, Vercel, Claude API.
+**How I build.** Agents read, reason and draft. Ordinary code does the arithmetic and the checks. Nothing
+reaches a till, a supplier or a guest without a person pressing Confirm, and every agent change is logged.
+TypeScript, Next.js, Python, Postgres (Supabase, row-level security), Cloudflare Workers, Vercel,
+Claude API, Twilio, Square and Clover APIs.
 
-[tasti.io](https://tasti.io) · [LinkedIn](https://www.linkedin.com/in/yuriy-romanyuk-yuraro)
+[tasti.io](https://tasti.io) · [LinkedIn](https://www.linkedin.com/in/yuriy-romanyuk-yuraro) · Vancouver, BC
